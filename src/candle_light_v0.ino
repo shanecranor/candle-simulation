@@ -1,3 +1,4 @@
+#include "Arduino.h"
 const uint8_t NUM_LED_PINS = 4;
 uint8_t led_pins[NUM_LED_PINS] = {3, 5, 6, 9};
 void setup()
