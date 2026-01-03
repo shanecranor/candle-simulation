@@ -1,5 +1,5 @@
 #include "candles.h"
-
+#include "gamma.h"
 #include <math.h>
 
 namespace
@@ -174,6 +174,7 @@ void candlesUpdate()
     for (uint8_t i = 0; i < candleCount; ++i)
     {
         const uint8_t brightness = stepCandle(i, time, wind);
-        analogWrite(pinTable[i], brightness);
+        const uint8_t correctedBrightness = CorrectGamma_Table8(brightness);
+        analogWrite(pinTable[i], correctedBrightness);
     }
 }
